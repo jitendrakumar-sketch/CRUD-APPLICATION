@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust</title>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #5c8bc8;
+        color: white;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 15px 0;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        z-index: 1000;
+        font-family: Arial, sans-serif;
+    ">
+        <a href="/" style="color: white; text-decoration: none; font-weight: bold;">Home</a>
+
+        <a href="/listings" style="color: white; text-decoration: none; font-weight: bold;">All Listings</a>
+        <a href="/listings/new" style="color: white; text-decoration: none; font-weight: bold;">Create New Listing</a>
+    </div>
+
+    <!-- Content wrapper with margin-top to avoid navbar overlap -->
+    <div style="margin-top: 90px; padding: 0 20px 40px 20px; font-family: Arial, sans-serif;">
+        <!-- <h3 style="text-align: center; color: #1a73e8; margin-bottom: 20px;">All Listings</h3>
+
+        <form action="/listings/new" method="GET" style="text-align: center; margin-bottom: 30px;">
+            <button class="create-btn">Create New Listing</button>
+        </form> -->
+
+        <div class="card-container">
+            <% for(let listing of allListings){ %>
+                <div class="card">
+                    <img src="<%=listing.image.url%>" alt="Card image" class="card-img">
+                    <div class="card-content">
+                        <h5 class="card-title">
+                            <%= listing.title %>
+                        </h5>
+                        <p class="card-text">
+                            <%= listing.description %>
+                        </p>
+                        <form action="/listings/<%=listing._id%>" method="GET">
+                            <button class="see-btn">See this Place</button>
+                        </form>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+    </div>
+
+    <style>
+        /* Buttons */
+        .create-btn,
+        .see-btn {
+            background-color: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .create-btn {
+            padding: 12px 20px;
+            font-size: 16px;
+        }
+
+        .create-btn:hover,
+        .see-btn:hover {
+            background-color: #155ab6;
+        }
+
+        .see-btn {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        /* Card grid */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            text-align: center;
+            height: 27rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 15rem;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            margin: 0.5rem 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card-text {
+            flex: 1;
+            font-size: 14px;
+            color: #555;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Responsive grid */
+        @media (max-width: 900px) {
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>
